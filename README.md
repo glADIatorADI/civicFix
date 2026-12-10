@@ -2,6 +2,8 @@
 
 **Report a civic problem once. An AI agent makes sure it reaches the right office and follows up until it's fixed.**
 
+**🔗 Live demo:** https://civic-fix-wine.vercel.app &nbsp;·&nbsp; **🎬 Demo video:** [civicfix-demo.mp4](docs/civicfix-demo.mp4)
+
 In Indian cities, civic complaints usually fail for two reasons. They go to the wrong office (is a sparking pole a job for the municipal corporation or the electricity company?), and nobody follows up when the deadline passes. CivicFix is an installable web app (PWA) with a Claude-powered agent that handles both.
 
 1. **Snap**: take a photo of a pothole, garbage dump, broken streetlight, open manhole, live wire and so on.
@@ -9,12 +11,11 @@ In Indian cities, civic complaints usually fail for two reasons. They go to the 
 3. **Draft**: it writes a factual, ready-to-file complaint in English, Hindi, Marathi, Kannada or Tamil.
 4. **Follow up**: you file it (one tap to WhatsApp, call or open the portal) and enter the ticket number. CivicFix starts a clock based on the expected response time. If nothing happens, the follow-up agent drafts the next step: a ward-level reminder, then a letter to the Municipal Commissioner plus the state grievance portal, and finally an **RTI application** asking who was assigned and why it wasn't fixed.
 
-| Report | Ready to file | Overdue → escalate | RTI draft |
+| Report | Complaint ready | Where to file | RTI draft |
 |---|---|---|---|
-| ![](docs/screenshots/01-home.png) | ![](docs/screenshots/03-case-ready.png) | ![](docs/screenshots/04-overdue.png) | ![](docs/screenshots/06-rti.png) |
+| ![](docs/screenshots/1-report.png) | ![](docs/screenshots/2-complaint.png) | ![](docs/screenshots/3-where-to-file.png) | ![](docs/screenshots/4-rti.png) |
 
-*(Screenshots from demo mode in a sandbox where map tiles can't load.)*
-
+> The live demo runs in **demo mode**: a scripted agent that calls the same tools, so anyone can try it for free. Add an `ANTHROPIC_API_KEY` to run the real Claude agent, which also reads the photo itself.
 ## How the agent works
 
 Two agents share one small tool-use loop ([`src/lib/agent/loop.ts`](src/lib/agent/loop.ts)) over the Claude Messages API:
