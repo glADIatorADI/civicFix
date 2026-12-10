@@ -89,8 +89,6 @@ public/sw.js           service worker (installable + offline case viewing)
 tests/                 Vitest
 ```
 
-More detail, including why each piece exists, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
-
 ## Limitations
 
 - CivicFix drafts and tracks; it doesn't file on your behalf. Government portals need the citizen's own login and OTP.
