@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+
+@theme {
+  --color-brand-50: #ecfdf6;
+  --color-brand-100: #d1fae8;
+  --color-brand-500: #12a06b;
+  --color-brand-600: #0b8a5b;
+  --color-brand-700: #0a6e4a;
+  --color-brand-900: #063d2a;
+  --color-ink: #13201b;
+  --color-paper: #f6f8f5;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html { -webkit-tap-highlight-color: transparent; }
+body { background: var(--color-paper); color: var(--color-ink); }
+
+@utility card { @apply rounded-2xl bg-white shadow-sm ring-1 ring-black/5; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:pointer-events-none disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+@utility btn-ghost { @apply btn bg-white text-ink ring-1 ring-black/10 hover:bg-black/[.03]; }
+@utility btn-warn { @apply btn bg-amber-500 text-white hover:bg-amber-600; }
+@utility input { @apply w-full rounded-xl border border-black/10 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+@utility label { @apply mb-1 block text-xs font-semibold tracking-wide text-black/50 uppercase; }
+@utility letter { @apply rounded-xl bg-paper p-4 font-mono text-[13px] leading-relaxed whitespace-pre-wrap; }
+.leaflet-container { font: inherit; z-index: 0; }

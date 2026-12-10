@@ -1,0 +1,169 @@
+{
+  "_meta": {
+    "last_reviewed": "2026-12-09",
+    "note": "Helplines, apps and portals change. Every entry was checked against public sources on the date above, and users always see a 'verify before filing' note. Corrections and new cities are welcome as pull requests."
+  },
+  "categories": {
+    "pothole":           {"label": "Pothole / damaged road",                          "department": "Road Department",                    "sla_days": 7,  "urgent": false},
+    "garbage":           {"label": "Garbage dump / not collected",                    "department": "Solid Waste Management Department",  "sla_days": 2,  "urgent": false},
+    "streetlight":       {"label": "Streetlight not working",                         "department": "Electrical Department",              "sla_days": 3,  "urgent": false},
+    "water_leak":        {"label": "Water pipeline leak",                             "department": "Water Supply Department",            "sla_days": 2,  "urgent": false},
+    "sewage":            {"label": "Sewage / drainage overflow",                      "department": "Drainage Department",                "sla_days": 2,  "urgent": false},
+    "waterlogging":      {"label": "Waterlogging / blocked drain",                    "department": "Storm Water Drain Department",       "sla_days": 2,  "urgent": false},
+    "footpath":          {"label": "Broken footpath",                                 "department": "Road Department",                    "sla_days": 10, "urgent": false},
+    "open_manhole":      {"label": "Open or broken manhole",                          "department": "Drainage Department",                "sla_days": 1,  "urgent": true},
+    "fallen_tree":       {"label": "Fallen / dangerous tree",                         "department": "Garden (Tree Authority) Department", "sla_days": 1,  "urgent": true},
+    "dead_animal":       {"label": "Dead animal on road",                             "department": "Health / Sanitation Department",     "sla_days": 2,  "urgent": false},
+    "mosquito":          {"label": "Mosquito breeding / stagnant water",              "department": "Health Department (Vector Control)", "sla_days": 3,  "urgent": false},
+    "encroachment":      {"label": "Footpath / road encroachment",                    "department": "Encroachment Department",            "sla_days": 15, "urgent": false},
+    "electrical_hazard": {"label": "Dangling wire / open electrical box / power outage","department": "Electricity distribution company",  "sla_days": 1,  "urgent": true},
+    "other":             {"label": "Other civic issue",                               "department": "Ward Office",                        "sla_days": 7,  "urgent": false}
+  },
+  "cities": {
+    "pune": {
+      "bbox": [18.42, 73.73, 18.64, 73.99],
+      "name": "Pune",
+      "state": "Maharashtra",
+      "match": ["pune", "पुणे"],
+      "body": "Pune Municipal Corporation (PMC)",
+      "jurisdiction_note": "PMC covers Pune city only. Pimpri-Chinchwad (PCMC), the Pune/Khadki/Dehu Road Cantonment Boards and PMRDA areas are separate bodies. If the spot is there, file with that body (the Swachhata app routes to most of them).",
+      "channels": [
+        {"type": "portal",   "label": "PMC CARE (pmc.gov.in → Online Services → Raise a complaint)", "value": "https://pmc.gov.in"},
+        {"type": "app",      "label": "PMC CARE / Pune Connect app", "value": "Search 'PMC CARE' on Play Store / App Store"},
+        {"type": "phone",    "label": "PMC toll-free helpline", "value": "1800-1030-222"},
+        {"type": "whatsapp", "label": "PMC WhatsApp complaints", "value": "+91 96899 00002"}
+      ],
+      "category_overrides": {
+        "electrical_hazard": {
+          "body": "MSEDCL (Mahavitaran)",
+          "channels": [
+            {"type": "phone",  "label": "MSEDCL 24x7 toll-free", "value": "1912 / 1800-233-3435 / 1800-212-3435"},
+            {"type": "sms",    "label": "Power failure by SMS", "value": "SMS 'NOPOWER <12-digit consumer no.>' to 9930399303"},
+            {"type": "portal", "label": "MSEDCL consumer portal / Mahavitaran app", "value": "https://www.mahadiscom.in"}
+          ],
+          "note": "Streetlight lamps and poles belong to PMC's Electrical Department. Live wires, transformers, feeder pillars and outages belong to MSEDCL."
+        }
+      },
+      "escalation": [
+        {"level": 1, "title": "Ward-level escalation", "to": "The Assistant Municipal Commissioner, {ward} Ward Office (Kshetriya Karyalay), Pune Municipal Corporation", "channel": "Hand it in at the ward office and get a stamped acknowledgement, or email it to the ward office contact listed on pmc.gov.in.", "wait_days": 7},
+        {"level": 2, "title": "Commissioner + state grievance portal", "to": "The Municipal Commissioner, Public Grievance Cell, Pune Municipal Corporation, PMC Main Building, Near Mangla Theatre, Shivajinagar, Pune 411005", "channel": "Post or hand it in, and also file it on the Aaple Sarkar grievance portal (https://aaplesarkar.maharashtra.gov.in) quoting your PMC complaint number.", "wait_days": 15},
+        {"level": 3, "title": "RTI application", "to": "The Public Information Officer, {department}, Pune Municipal Corporation, Pune", "channel": "Speed Post or in person at PMC with a Rs 10 court-fee stamp or Indian Postal Order. (Maharashtra's online RTI portal currently covers Mantralaya departments, not municipal offices.)", "wait_days": 30}
+      ],
+      "rti": {"fee": "Rs 10 (court-fee stamp or Indian Postal Order; BPL applicants exempt)", "reply_days": 30, "language": "English or Marathi"}
+    },
+    "mumbai": {
+      "bbox": [18.89, 72.77, 19.3, 72.99],
+      "name": "Mumbai",
+      "state": "Maharashtra",
+      "match": ["mumbai", "bombay", "मुंबई", "brihanmumbai"],
+      "body": "Brihanmumbai Municipal Corporation (BMC / MCGM)",
+      "jurisdiction_note": "Thane, Navi Mumbai, Mira-Bhayandar and Vasai-Virar have their own municipal corporations.",
+      "channels": [
+        {"type": "phone",  "label": "BMC helpline", "value": "1916"},
+        {"type": "portal", "label": "MCGM portal", "value": "https://portal.mcgm.gov.in"},
+        {"type": "app",    "label": "MCGM 24x7 / MyBMC app", "value": "Search 'MCGM' on Play Store / App Store"}
+      ],
+      "category_overrides": {
+        "electrical_hazard": {
+          "body": "Your electricity distributor (BEST in the island city; Adani Electricity / Tata Power / MSEDCL elsewhere)",
+          "channels": [{"type": "phone", "label": "National electricity helpline", "value": "1912"}],
+          "note": "Your electricity bill shows which distributor serves the area."
+        }
+      },
+      "escalation": [
+        {"level": 1, "title": "Ward-level escalation", "to": "The Assistant Municipal Commissioner, {ward} Ward, Brihanmumbai Municipal Corporation", "channel": "Ward office (get a stamped acknowledgement) or the ward's email listed on portal.mcgm.gov.in.", "wait_days": 7},
+        {"level": 2, "title": "Commissioner + state grievance portal", "to": "The Municipal Commissioner, Brihanmumbai Municipal Corporation, Mahapalika Marg, Fort, Mumbai 400001", "channel": "Post it, and also file on Aaple Sarkar (https://aaplesarkar.maharashtra.gov.in) quoting your BMC complaint number.", "wait_days": 15},
+        {"level": 3, "title": "RTI application", "to": "The Public Information Officer, {department}, {ward} Ward, Brihanmumbai Municipal Corporation", "channel": "In person or Speed Post with a Rs 10 court-fee stamp or IPO.", "wait_days": 30}
+      ],
+      "rti": {"fee": "Rs 10 (court-fee stamp or IPO; BPL exempt)", "reply_days": 30, "language": "English or Marathi"}
+    },
+    "bengaluru": {
+      "bbox": [12.83, 77.46, 13.14, 77.78],
+      "name": "Bengaluru",
+      "state": "Karnataka",
+      "match": ["bengaluru", "bangalore", "ಬೆಂಗಳೂರು"],
+      "body": "Bengaluru city corporation (Greater Bengaluru Authority, formerly BBMP)",
+      "jurisdiction_note": "Bengaluru's civic administration was restructured in 2025. The 1533 helpline still routes civic complaints.",
+      "channels": [
+        {"type": "phone",    "label": "One City One Number helpline", "value": "1533"},
+        {"type": "whatsapp", "label": "Civic WhatsApp", "value": "+91 94806 85700"},
+        {"type": "app",      "label": "Namma Bengaluru (Sahaaya 2.0) app", "value": "Search 'Sahaaya' / 'Namma Bengaluru' on Play Store"}
+      ],
+      "category_overrides": {
+        "water_leak":        {"body": "BWSSB (Bangalore Water Supply and Sewerage Board)", "channels": [{"type": "phone", "label": "BWSSB 24x7", "value": "1916"}]},
+        "sewage":            {"body": "BWSSB (Bangalore Water Supply and Sewerage Board)", "channels": [{"type": "phone", "label": "BWSSB 24x7", "value": "1916"}]},
+        "electrical_hazard": {"body": "BESCOM", "channels": [{"type": "phone", "label": "BESCOM helpline", "value": "1912"}, {"type": "whatsapp", "label": "BESCOM WhatsApp", "value": "+91 94498 44640"}]}
+      },
+      "escalation": [
+        {"level": 1, "title": "Ward / zonal escalation", "to": "The Assistant Executive Engineer, {ward} Ward, {body}", "channel": "Ward office or the zonal Joint Commissioner's office.", "wait_days": 7},
+        {"level": 2, "title": "Commissioner + grievance portal", "to": "The Commissioner, {body}, Bengaluru", "channel": "Post it, and file on CPGRAMS (https://pgportal.gov.in) quoting your complaint number.", "wait_days": 15},
+        {"level": 3, "title": "RTI application", "to": "The Public Information Officer, {department}, {body}, Bengaluru", "channel": "In person or by post with the Rs 10 fee (IPO / DD).", "wait_days": 30}
+      ],
+      "rti": {"fee": "Rs 10", "reply_days": 30, "language": "English or Kannada"}
+    },
+    "delhi": {
+      "bbox": [28.4, 76.84, 28.89, 77.35],
+      "name": "Delhi",
+      "state": "Delhi",
+      "match": ["delhi", "दिल्ली"],
+      "body": "Municipal Corporation of Delhi (MCD)",
+      "jurisdiction_note": "Lutyens' Delhi is under NDMC (helpline 1533, NDMC-311 app), and Delhi Cantonment has its own board.",
+      "channels": [
+        {"type": "app",    "label": "MCD-311 app", "value": "Search 'MCD 311' on Play Store / App Store"},
+        {"type": "phone",  "label": "MCD call centre", "value": "155305"},
+        {"type": "portal", "label": "MCD Online", "value": "https://mcdonline.nic.in"}
+      ],
+      "category_overrides": {
+        "electrical_hazard": {"body": "Your DISCOM (BSES Rajdhani / BSES Yamuna / Tata Power-DDL)", "channels": [{"type": "phone", "label": "National electricity helpline", "value": "1912"}]}
+      },
+      "escalation": [
+        {"level": 1, "title": "Zonal escalation", "to": "The Deputy Commissioner, {ward} Zone, Municipal Corporation of Delhi", "channel": "Zonal office, or re-open the complaint on MCD-311.", "wait_days": 7},
+        {"level": 2, "title": "Commissioner + grievance portal", "to": "The Commissioner, Municipal Corporation of Delhi, Dr. S.P. Mukherjee Civic Centre, Minto Road, New Delhi 110002", "channel": "Post it, and file on CPGRAMS (https://pgportal.gov.in) quoting your complaint number.", "wait_days": 15},
+        {"level": 3, "title": "RTI application", "to": "The Public Information Officer, {department}, {ward} Zone, Municipal Corporation of Delhi", "channel": "Post or in person with a Rs 10 IPO.", "wait_days": 30}
+      ],
+      "rti": {"fee": "Rs 10", "reply_days": 30, "language": "English or Hindi"}
+    },
+    "chennai": {
+      "bbox": [12.95, 80.17, 13.24, 80.33],
+      "name": "Chennai",
+      "state": "Tamil Nadu",
+      "match": ["chennai", "madras", "சென்னை"],
+      "body": "Greater Chennai Corporation (GCC)",
+      "jurisdiction_note": "",
+      "channels": [
+        {"type": "phone",  "label": "GCC helpline", "value": "1913"},
+        {"type": "app",    "label": "Namma Chennai app", "value": "Search 'Namma Chennai' on Play Store / App Store"},
+        {"type": "portal", "label": "GCC portal", "value": "https://chennaicorporation.gov.in"}
+      ],
+      "category_overrides": {
+        "electrical_hazard": {"body": "TNPDCL (Tamil Nadu power distribution)", "channels": [{"type": "phone", "label": "Electricity helpline", "value": "1912 / 94987 94987 (Minnagam)"}]}
+      },
+      "escalation": [
+        {"level": 1, "title": "Zonal escalation", "to": "The Zonal Officer, {ward} Zone, Greater Chennai Corporation", "channel": "Zonal office.", "wait_days": 7},
+        {"level": 2, "title": "Commissioner + grievance portal", "to": "The Commissioner, Greater Chennai Corporation, Ripon Buildings, Chennai 600003", "channel": "Post it, and file with the TN CM Helpline (1100) or CPGRAMS quoting your complaint number.", "wait_days": 15},
+        {"level": 3, "title": "RTI application", "to": "The Public Information Officer, {department}, Greater Chennai Corporation", "channel": "Post or in person with the Rs 10 fee.", "wait_days": 30}
+      ],
+      "rti": {"fee": "Rs 10", "reply_days": 30, "language": "English or Tamil"}
+    }
+  },
+  "default": {
+    "name": "Your city",
+    "state": "",
+    "body": "your municipal corporation / council",
+    "jurisdiction_note": "CivicFix doesn't have a verified profile for this city yet, so it suggests national channels that work almost everywhere.",
+    "channels": [
+      {"type": "app",    "label": "Swachhata-MoHUA app (Govt. of India; routes to your ward's sanitary inspector)", "value": "Play Store / App Store: 'Swachhata-MoHUA'"},
+      {"type": "portal", "label": "Your municipal corporation's website or app", "value": "Search '<your city> municipal corporation complaint'"},
+      {"type": "portal", "label": "CPGRAMS (if the city doesn't respond)", "value": "https://pgportal.gov.in"}
+    ],
+    "category_overrides": {
+      "electrical_hazard": {"body": "your electricity distribution company", "channels": [{"type": "phone", "label": "National electricity helpline", "value": "1912"}]}
+    },
+    "escalation": [
+      {"level": 1, "title": "Ward-level escalation", "to": "The Ward Officer / Assistant Commissioner, {ward} Ward, {body}", "channel": "Ward office (get a stamped acknowledgement).", "wait_days": 7},
+      {"level": 2, "title": "Commissioner + grievance portal", "to": "The Municipal Commissioner, {body}", "channel": "Post it, and file on your state grievance portal or CPGRAMS (https://pgportal.gov.in).", "wait_days": 15},
+      {"level": 3, "title": "RTI application", "to": "The Public Information Officer, {department}, {body}", "channel": "Post or in person with the state RTI fee (usually Rs 10).", "wait_days": 30}
+    ],
+    "rti": {"fee": "Usually Rs 10 (check your state's RTI rules)", "reply_days": 30, "language": "English or the state language"}
+  }
+}
